@@ -2250,7 +2250,7 @@ Int Function GetNthLockDifficulty(Int aiLockIndex, Bool abUseLevel = True)
 EndFunction
 Int Function UpdateNthLockDifficulty(Int aiLockIndex, Int aiVal, Bool abUseLevel = True)
     Int loc_diff = GetNthLockDifficulty(aiLockIndex,abUseLevel) + aiVal
-    UD_LocksJson = UD_Native.GetJsonValue(UD_LocksJson,aiLockIndex+".diff",loc_diff as String)
+    UD_LocksJson = UD_Native.SetJsonValue(UD_LocksJson,aiLockIndex+".diff",loc_diff as String)
     return loc_diff
 EndFunction
 
