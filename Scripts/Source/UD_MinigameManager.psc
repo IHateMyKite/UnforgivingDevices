@@ -107,11 +107,7 @@ EndFunction
 
 Function LoadDeviceMinigame(ObjectReference akObj, Actor akHelper)
     UD_CustomDevice_RenderScript akDevice = akObj as UD_CustomDevice_RenderScript
-    ; Wait for UD to load first
-    while UD_native.AreModulesReady(true)
-        Utility.Wait(1)
-    endwhile
-    
+
     Actor Wearer = akDevice.GetWearer()
     Actor Helper = akDevice.GetHelper()
 
@@ -155,11 +151,6 @@ Function LoadDeviceMinigame(ObjectReference akObj, Actor akHelper)
 EndFunction
 
 Function LoadActorMinigame(Actor akTarget, Actor akHelper)
-    ; Wait for UD to load first
-    while UD_native.AreModulesReady(true)
-        Utility.Wait(1)
-    endwhile
-    
     bool                    loc_TargetIsPlayer                  = UD_Native.IsPlayer(akTarget)
     bool                    loc_HelperIsPlayer                  = UD_Native.IsPlayer(akHelper)
     bool                    loc_PlayerInMinigame                = loc_TargetIsPlayer || loc_HelperIsPlayer
